@@ -42,12 +42,18 @@ constraints:
     
     Respond with JSON: {{scores: {{dimension: int}}, justified: bool, reason: str}}
 
-    
-    llm:
-      model: gpt-4-turbo
-      temperature: 0.2
-      fallback_strategy: mock
+llm_providers:
+  openai:
+    model: gpt-4-turbo
+    api_key: ${OPENAI_API_KEY}  # Set in environment
+    max_retries: 3
+  gemini:
+    model: gemini-2.5-flash
+    api_key: ${GEMINI_API_KEY}  # Set in environment
+    max_retries: 3
 
+#current active provider
 llm:
-  api_key: ${OPENAI_API_KEY}  # Set in environment
-  max_retries: 3
+  provider: gemini
+  temperature: 0.2
+  fallback_strategy: mock  

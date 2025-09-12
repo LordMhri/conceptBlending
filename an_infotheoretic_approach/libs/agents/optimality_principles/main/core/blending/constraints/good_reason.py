@@ -55,6 +55,11 @@ class GoodReasonConstraint:
     
     def _parse_response(self, response: str) -> bool:
         try:
+            # Extract JSON from markdown code block
+            match = re.search(r"```json\n({.*?})\n```", response, re.DOTALL)
+            if match:
+                response = match.group(1)
+
             if response.strip().startswith("{"):
                 data = json.loads(response)
                 if "justified" in data:

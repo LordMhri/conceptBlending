@@ -12,7 +12,7 @@ class ConstraintManager:
         cn_config = config.get("conceptnet", {})
         conceptnet = ConceptNetAdapter(cn_config.get("cache_enabled", True))
 
-        llm = LLMIntegration(config.get("llm", {}))
+        llm = LLMIntegration(config)
 
         constraints_config = config.get("constraints", {})
 
