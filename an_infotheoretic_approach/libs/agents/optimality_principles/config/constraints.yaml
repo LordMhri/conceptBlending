@@ -40,7 +40,8 @@ constraints:
     - Innovation value (1-5)
     - Commonsense alignment (1-5)
     
-    Respond with JSON: {{scores: {{dimension: int}}, justified: bool, reason: str}}
+    Respond with a single JSON object that strictly adheres to the following schema: {{scores: {{dimension: int}}, justified: bool, reason: str}}.
+    Your response must be only the JSON object. Do not include any markdown, code blocks, or any other text outside of the JSON object itself.
 
 llm_providers:
   openai:

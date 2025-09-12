@@ -23,10 +23,7 @@ class LLMIntegration:
         provider_cfg = config.get("llm_providers", {}).get(provider, {})
         self.agent = create_agent(
             provider,
-            model=provider_cfg.get("model"),
-            api_key=provider_cfg.get("api_key"),
-            max_retries=provider_cfg.get("max_retries", 3),
-            temperature=self.temperature
+            model=provider_cfg.get("model")
         )
 
         # Cache for queries
@@ -53,7 +50,6 @@ class LLMIntegration:
 
     def good_reason_llm(self, metta: MeTTa, *args):
         response = self.query(str(args[0]))
-        print("LLM Response:", response)
 
         try:
             if response.strip().startswith("{"):

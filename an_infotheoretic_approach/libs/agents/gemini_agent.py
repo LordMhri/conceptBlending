@@ -9,15 +9,8 @@ load_dotenv()
 class GeminiAgent(BaseAgent):
     def __init__(self,model = "gemini-1.5-flash"):
         self.model = model
-        gemini_api_key = os.getenv("GEMINI_API_KEY")
-        google_api_key = os.getenv("GOOGLE_API_KEY")
-        if gemini_api_key:
-            print("Using GEMINI_API_KEY")
-            api_key = gemini_api_key
-        elif google_api_key:
-            print("Using GOOGLE_API_KEY")
-            api_key = google_api_key
-        else:
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        if not api_key:
             raise EnvironmentError("No Gemini API key set. Use GEMINI_API_KEY or GOOGLE_API_KEY.")
         self.client = genai.Client(api_key=api_key) 
 

@@ -1,13 +1,20 @@
+import sys
+import os
+script_dir = os.path.dirname(os.path.realpath(__file__))
+project_root = os.path.abspath(os.path.join(script_dir, '..', '..', '..'))
+sys.path.insert(0, project_root)
+sys.path.insert(0, script_dir)
+
 from main.core.representation.concept import Concept, Property, Relation
 from main.core.blending.constraint_manager import ConstraintManager
 from main.data_sources.conceptnet_adapter import ConceptNetAdapter
 from main.data_sources.llm_integration import LLMIntegration
 import yaml
 import time
-import os
 
 def load_config():
-    with open("config/constraints.yaml") as f:
+    config_path = os.path.join(script_dir, "config/constraints.yaml")
+    with open(config_path) as f:
         config = yaml.safe_load(f)
     # Replace environment variables
     if "llm" in config and "api_key" in config["llm"]:
@@ -47,7 +54,6 @@ def create_smart_bottle():
     blend.add_relation("HasFeature", "bluetooth", 0.8)
 
     return bottle, tracker, blend
-
 
 def create_cross_mappings():
     return [{
